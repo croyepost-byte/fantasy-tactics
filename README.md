@@ -1,23 +1,23 @@
-# Ashenfall Tactics
+# Aschenfall-Taktik
 
-A small, complete, turn-based fantasy tactics campaign that runs in your browser. No installation, server, or third-party dependencies required.
+Eine kleine, vollständige, rundenbasierte Fantasy-Taktikkampagne für den Browser. Ohne Installation, Server oder Abhängigkeiten von Drittanbietern.
 
-## Play
+## Spielen
 
-Open `index.html` in a modern browser, or publish the repository with GitHub Pages:
+Öffne `index.html` in einem modernen Browser oder veröffentliche das Repository mit GitHub Pages:
 
-1. Open the repository's **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select the `main` branch and `/ (root)`, then save.
-4. Open the Pages URL shown in Settings.
+1. Öffne in der Repository die **Einstellungen → Pages**.
+2. Wähle unter **Build and deployment** die Option **Deploy from a branch**.
+3. Wähle den Branch `main` und `/ (root)` und speichere.
+4. Öffne die unter Einstellungen angezeigte Pages-URL.
 
-Campaign progress is saved in the browser's local storage.
+Der Kampagnenfortschritt wird im lokalen Speicher des Browsers gespeichert.
 
-## How to play
+## Anleitung
 
-- Select one of your heroes, then click a highlighted tile to move.
-- Click an enemy in range to attack, or use **Attack**/**Ability** and choose a target.
-- Each hero can move and act once per turn. Press **End turn** when you're ready for the enemy phase.
-- Defeat every enemy to finish a mission and unlock the next one. If your party falls, retry the mission.
+- Wähle einen deiner Helden und klicke dann auf ein markiertes Feld, um dich zu bewegen.
+- Klicke auf einen Gegner in Reichweite, um anzugreifen, oder wähle **Angriff**/**Fähigkeit** und danach ein Ziel.
+- Jeder Held kann sich einmal pro Runde bewegen und einmal handeln. Klicke auf **Runde beenden**, wenn du bereit für die Gegnerphase bist.
+- Besiege alle Gegner, um eine Mission abzuschließen und die nächste freizuschalten. Wenn deine Gruppe besiegt wird, wiederhole die Mission.
 
-The campaign has three missions, three distinct heroes, enemy turns, terrain, special abilities, and saved mission progress.
+Die Kampagne enthält vier Missionen mit unterschiedlichen gegnerischen Armeen, drei Helden, Gegnerzüge, Gelände, Spezialfähigkeiten und gespeicherten Missionsfortschritt.

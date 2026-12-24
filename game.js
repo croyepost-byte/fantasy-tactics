@@ -5,42 +5,58 @@
   const HEIGHT = 6;
   const SAVE_KEY = "ashenfall-tactics-save";
   const HEROES = [
-    { id: "knight", name: "Aldric", role: "Warden", icon: "🛡️", hp: 18, move: 3, range: 1, attack: 5, ability: "Shield Wall", abilityText: "Brace and strike every adjacent enemy for 4 damage." },
-    { id: "ranger", name: "Mira", role: "Ranger", icon: "🏹", hp: 13, move: 4, range: 3, attack: 4, ability: "Piercing Shot", abilityText: "Fire a focused shot at any enemy within 4 tiles for 7 damage." },
-    { id: "mage", name: "Soren", role: "Arcanist", icon: "🔮", hp: 11, move: 3, range: 3, attack: 5, ability: "Ember Burst", abilityText: "Blast a target and nearby enemies for 5 damage." },
+    { id: "knight", name: "Aldric", role: "Hüter", icon: "🛡️", hp: 18, move: 3, range: 1, attack: 5, ability: "Schildwall", abilityText: "Rüstet euch und fügt jedem angrenzenden Gegner 4 Schadenspunkte zu." },
+    { id: "ranger", name: "Mira", role: "Waldläuferin", icon: "🏹", hp: 13, move: 4, range: 3, attack: 4, ability: "Durchdringender Schuss", abilityText: "Feuert einen gezielten Schuss auf einen Gegner innerhalb von 4 Feldern ab und verursacht 7 Schaden." },
+    { id: "mage", name: "Soren", role: "Arkanist", icon: "🔮", hp: 11, move: 3, range: 3, attack: 5, ability: "Glutstoß", abilityText: "Trifft ein Ziel und Gegner in der Nähe mit 5 Schadenspunkten." },
   ];
   const MISSIONS = [
     {
-      title: "The Briarwood Road", region: "Western Marches",
-      briefing: "Goblins have taken the old forest road. Clear the ambush before the caravan arrives.",
+      army: "Dornenklan",
+      title: "Die Dornenwaldstraße", region: "Westmark",
+      briefing: "Die Goblins haben den alten Waldweg besetzt. Räumt den Hinterhalt, bevor die Karawane eintrifft.",
       terrain: { forest: [10, 11, 18, 26, 35, 44], blocked: [20] },
       enemies: [
-        { type: "goblin", name: "Briar Sneak", icon: "👺", hp: 8, move: 3, range: 1, attack: 3, x: 6, y: 1 },
-        { type: "goblin", name: "Road Stalker", icon: "👺", hp: 8, move: 3, range: 1, attack: 3, x: 7, y: 3 },
-        { type: "archer", name: "Thorn Shooter", icon: "🏹", hp: 7, move: 2, range: 3, attack: 3, x: 6, y: 5 },
+        { type: "goblin", name: "Dornenpirscher", icon: "👺", hp: 8, move: 3, range: 1, attack: 3, x: 6, y: 1 },
+        { type: "goblin", name: "Straßenjäger", icon: "👺", hp: 8, move: 3, range: 1, attack: 3, x: 7, y: 3 },
+        { type: "archer", name: "Dornenbogenschütze", icon: "🏹", hp: 7, move: 2, range: 3, attack: 3, x: 6, y: 5 },
       ],
     },
     {
-      title: "The Sunken Chapel", region: "Hollowfen",
-      briefing: "A forgotten chapel stirs beneath the marsh. Put its restless guardians to rest.",
+      army: "Gruftlegion",
+      title: "Die versunkene Kapelle", region: "Hohlsumpf",
+      briefing: "Eine vergessene Kapelle erwacht im Moor. Schickt ihre ruhelosen Wächter zur ewigen Ruhe.",
       terrain: { water: [9, 10, 17, 18, 27, 28, 35, 36, 43], ruins: [20, 21, 29, 30, 38] , blocked: [21, 30] },
       enemies: [
-        { type: "skeleton", name: "Chapel Guard", icon: "💀", hp: 10, move: 2, range: 1, attack: 4, x: 6, y: 0 },
-        { type: "skeleton", name: "Oathbound", icon: "💀", hp: 10, move: 2, range: 1, attack: 4, x: 7, y: 3 },
-        { type: "archer", name: "Bone Archer", icon: "🏹", hp: 8, move: 2, range: 3, attack: 3, x: 6, y: 5 },
-        { type: "brute", name: "Grave Warden", icon: "👹", hp: 14, move: 2, range: 1, attack: 5, x: 5, y: 2 },
+        { type: "skeleton", name: "Kapellenwache", icon: "💀", hp: 10, move: 2, range: 1, attack: 4, x: 6, y: 0 },
+        { type: "skeleton", name: "Eidgebundener", icon: "💀", hp: 10, move: 2, range: 1, attack: 4, x: 7, y: 3 },
+        { type: "archer", name: "Knochenbogenschütze", icon: "🏹", hp: 8, move: 2, range: 3, attack: 3, x: 6, y: 5 },
+        { type: "brute", name: "Grabeshüter", icon: "👹", hp: 14, move: 2, range: 1, attack: 5, x: 5, y: 2 },
       ],
     },
     {
-      title: "The Ashen Keep", region: "Cinder Peaks",
-      briefing: "The warlock waits in the keep. Break the final host and end the Ashenfall.",
+      army: "Aschebund",
+      title: "Die Aschenfeste", region: "Zindergipfel",
+      briefing: "Der Hexer wartet in der Feste. Zerschlagt das letzte Heer und beendet den Aschenfall.",
       terrain: { ruins: [10, 11, 12, 19, 20, 27, 28, 35, 36, 43], forest: [6, 15, 46], blocked: [11, 20, 28, 36] },
       enemies: [
-        { type: "goblin", name: "Cinder Guard", icon: "👺", hp: 10, move: 3, range: 1, attack: 4, x: 7, y: 0 },
-        { type: "brute", name: "Ash Brute", icon: "👹", hp: 16, move: 2, range: 1, attack: 5, x: 7, y: 3 },
-        { type: "archer", name: "Ember Hexer", icon: "🧙", hp: 11, move: 2, range: 3, attack: 4, x: 6, y: 5 },
-        { type: "skeleton", name: "Keep Sentinel", icon: "💀", hp: 12, move: 2, range: 1, attack: 4, x: 5, y: 1 },
-        { type: "brute", name: "The Ashen Lord", icon: "👹", hp: 20, move: 2, range: 1, attack: 6, x: 7, y: 2 },
+        { type: "goblin", name: "Zinderwache", icon: "👺", hp: 10, move: 3, range: 1, attack: 4, x: 7, y: 0 },
+        { type: "brute", name: "Aschenbrut", icon: "👹", hp: 16, move: 2, range: 1, attack: 5, x: 7, y: 3 },
+        { type: "archer", name: "Gluthexer", icon: "🧙", hp: 11, move: 2, range: 3, attack: 4, x: 6, y: 5 },
+        { type: "skeleton", name: "Festungswächter", icon: "💀", hp: 12, move: 2, range: 1, attack: 4, x: 5, y: 1 },
+        { type: "brute", name: "Der Aschenfürst", icon: "👹", hp: 20, move: 2, range: 1, attack: 6, x: 7, y: 2 },
+      ],
+    },
+    {
+      army: "Eisenkönigreich",
+      title: "Der schwarze Pass", region: "Eisenmark",
+      briefing: "Das Eisenkönigreich sperrt den letzten Pass. Durchbrecht seine Phalanx und stellt euch dem Kriegsherrn.",
+      terrain: { ruins: [9, 10, 17, 18, 26, 27, 35, 36, 44, 45], blocked: [18, 27, 36, 45], forest: [4, 12, 47] },
+      enemies: [
+        { type: "brute", name: "Eisenschild", icon: "🛡️", hp: 18, move: 2, range: 1, attack: 6, x: 7, y: 0 },
+        { type: "goblin", name: "Passräuber", icon: "👺", hp: 10, move: 3, range: 1, attack: 4, x: 6, y: 2 },
+        { type: "archer", name: "Schwarzarmbrust", icon: "🏹", hp: 9, move: 2, range: 3, attack: 4, x: 7, y: 5 },
+        { type: "brute", name: "Stahlbrecher", icon: "👹", hp: 17, move: 2, range: 1, attack: 6, x: 5, y: 4 },
+        { type: "brute", name: "Der Kriegsherr", icon: "⚔️", hp: 24, move: 2, range: 1, attack: 7, x: 7, y: 3 },
       ],
     },
   ];
@@ -60,7 +76,7 @@
         };
       }
     } catch (error) {
-      console.warn("Could not read campaign save:", error);
+      console.warn("Kampagnenspeicherstand konnte nicht gelesen werden:", error);
     }
     return freshSave();
   }
@@ -69,7 +85,7 @@
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify(save));
     } catch (error) {
-      console.warn("Could not save campaign progress:", error);
+      console.warn("Kampagnenfortschritt konnte nicht gespeichert werden:", error);
     }
   }
 
@@ -77,41 +93,42 @@
     battle = null;
     app.innerHTML = `
       <header class="topbar">
-        <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><div class="brand-name">Ashenfall Tactics</div><div class="brand-sub">A fantasy campaign</div></div></div>
-        <div class="eyebrow">Chapter I · The last light</div>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><div class="brand-name">Aschenfall-Taktik</div><div class="brand-sub">Eine Fantasie-Kampagne</div></div></div>
+        <div class="eyebrow">Kapitel I · Das letzte Licht</div>
       </header>
       <section class="hero-panel">
         <div class="hero-copy">
-          <div class="eyebrow">The realm is falling</div>
-          <h1>Stand against<br>the Ashenfall.</h1>
-          <p class="intro-copy">Gather your companions, command the battlefield, and push back the darkness spreading across the realm. Every move matters.</p>
+          <div class="eyebrow">Das Reich verfällt</div>
+          <h1>Tretet dem<br>Aschenfall entgegen.</h1>
+          <p class="intro-copy">Sammelt eure Gefährten, führt eure Truppe auf dem Schlachtfeld und drängt die Dunkelheit zurück, die sich über das Reich ausbreitet. Jeder Zug zählt.</p>
           <div class="hero-actions">
-            <button class="button button-primary" data-start="${save.unlocked}">${save.completed.length ? "Continue campaign" : "Begin campaign"} <span aria-hidden="true">→</span></button>
-            ${save.completed.length ? '<button class="button button-quiet" data-reset>Reset progress</button>' : ""}
+            <button class="button button-primary" data-start="${save.unlocked}">${save.completed.length ? "Kampagne fortsetzen" : "Kampagne beginnen"} <span aria-hidden="true">→</span></button>
+            ${save.completed.length ? '<button class="button button-quiet" data-reset>Fortschritt löschen</button>' : ""}
           </div>
         </div>
       </section>
       <section aria-labelledby="missions-title">
-        <div class="section-heading"><h2 id="missions-title">Your journey</h2><span class="progress-label">${save.completed.length} of ${MISSIONS.length} missions complete</span></div>
+        <div class="section-heading"><h2 id="missions-title">Eure Reise</h2><span class="progress-label">${save.completed.length} von ${MISSIONS.length} Missionen abgeschlossen</span></div>
         <div class="mission-grid">
           ${MISSIONS.map((mission, index) => {
             const isUnlocked = index <= save.unlocked;
             const complete = save.completed.includes(index);
             return `<article class="mission-card ${isUnlocked ? "" : "locked"}">
               <div class="mission-number">Mission 0${index + 1} · ${mission.region}</div>
+              <div class="army-tag">Armee: ${mission.army}</div>
               <h3>${mission.title}</h3><p>${mission.briefing}</p>
-              <div class="mission-footer"><span class="mission-state ${isUnlocked ? "" : "locked-state"}">${complete ? "✓ Completed" : isUnlocked ? "Ready to deploy" : "🔒 Locked"}</span>
-              <button class="button ${isUnlocked ? "button-primary" : ""}" data-start="${index}" ${isUnlocked ? "" : "disabled"}>${complete ? "Replay" : isUnlocked ? "Play mission" : "Locked"}</button></div>
+              <div class="mission-footer"><span class="mission-state ${isUnlocked ? "" : "locked-state"}">${complete ? "✓ Abgeschlossen" : isUnlocked ? "Bereit zum Einsatz" : "🔒 Gesperrt"}</span>
+              <button class="button ${isUnlocked ? "button-primary" : ""}" data-start="${index}" ${isUnlocked ? "" : "disabled"}>${complete ? "Erneut spielen" : isUnlocked ? "Mission spielen" : "Gesperrt"}</button></div>
             </article>`;
           }).join("")}
         </div>
       </section>
-      <section class="party-strip" aria-label="Your party">
+      <section class="party-strip" aria-label="Eure Gruppe">
         ${HEROES.map((hero) => `<div class="party-chip"><span aria-hidden="true">${hero.icon}</span><div><strong>${hero.name}</strong><small>${hero.role}</small></div></div>`).join("")}
       </section>`;
     app.querySelectorAll("[data-start]").forEach((button) => button.addEventListener("click", () => startMission(Number(button.dataset.start))));
     app.querySelector("[data-reset]")?.addEventListener("click", () => {
-      if (window.confirm("Reset all campaign progress? This cannot be undone.")) {
+      if (window.confirm("Soll der gesamte Kampagnenfortschritt gelöscht werden? Dies kann nicht rückgängig gemacht werden.")) {
         save = freshSave();
         persistSave();
         renderCampaign();
@@ -126,8 +143,8 @@
     const foes = mission.enemies.map((enemy, index) => ({ ...enemy, id: `enemy-${index}`, team: "enemy", maxHp: enemy.hp, moved: false, acted: false }));
     battle = {
       missionIndex, party: [...party, ...foes], turn: "ally", turnNumber: 1, selectedId: null,
-      attackMode: false, abilityMode: false, message: "Select a hero to see their movement and attack range.",
-      log: ["Your party enters the battlefield."], result: null,
+      attackMode: false, abilityMode: false, message: "Wähle einen Helden, um seine Bewegungs- und Angriffsreichweite anzuzeigen.",
+      log: ["Deine Gruppe betritt das Schlachtfeld."], result: null,
     };
     renderBattle();
   }
@@ -185,8 +202,8 @@
   function damage(target, amount) {
     target.hp = Math.max(0, target.hp - amount);
     if (target.hp === 0) {
-      log(`${target.name} is defeated.`);
-      if (target.team === "ally") battle.message = `${target.name} has fallen!`;
+      log(`${target.name} wurde besiegt.`);
+      if (target.team === "ally") battle.message = `${target.name} ist gefallen!`;
     }
   }
   function checkResult() {
@@ -206,8 +223,8 @@
 
   function doAttack(attacker, target, amount = attacker.attack) {
     damage(target, amount);
-    log(`${attacker.name} hits ${target.name} for ${amount} damage.`);
-    battle.message = `${attacker.name} deals ${amount} damage to ${target.name}.`;
+    log(`${attacker.name} trifft ${target.name} für ${amount} Schaden.`);
+    battle.message = `${attacker.name} fügt ${target.name} ${amount} Schaden zu.`;
     attacker.acted = true;
     battle.attackMode = false;
     battle.abilityMode = false;
@@ -222,13 +239,13 @@
     if (hero.id === "knight") {
       const hit = targets.filter((enemy) => distance(hero, enemy) <= 1);
       if (!hit.length) {
-        battle.message = "Shield Wall needs an enemy next to Aldric.";
+        battle.message = "Schildwall benötigt einen Gegner direkt neben Aldric.";
         renderBattle();
         return;
       }
       hit.forEach((enemy) => damage(enemy, 4));
-      log(`Aldric uses Shield Wall on ${hit.length} ${hit.length === 1 ? "foe" : "foes"}.`);
-      battle.message = `Shield Wall hits ${hit.length} ${hit.length === 1 ? "enemy" : "enemies"} for 4 damage.`;
+      log(`Aldric setzt Schildwall gegen ${hit.length} ${hit.length === 1 ? "Gegner" : "Gegner"} ein.`);
+      battle.message = `Schildwall trifft ${hit.length} ${hit.length === 1 ? "Gegner" : "Gegner"} für 4 Schaden.`;
       hero.abilityUsed = true;
       hero.acted = true;
       checkResult();
@@ -237,22 +254,22 @@
     }
     battle.abilityMode = true;
     battle.attackMode = false;
-    battle.message = hero.id === "ranger" ? "Choose an enemy within 4 tiles for Piercing Shot." : "Choose a target within 3 tiles for Ember Burst.";
+    battle.message = hero.id === "ranger" ? "Wähle einen Gegner innerhalb von 4 Feldern für Durchdringenden Schuss." : "Wähle ein Ziel innerhalb von 3 Feldern für Glutstoß.";
     renderBattle();
   }
 
   function activateAbilityTarget(hero, target) {
     if (hero.id === "ranger") {
-      if (distance(hero, target) > 4) { battle.message = "That target is beyond Piercing Shot's 4-tile range."; renderBattle(); return; }
+      if (distance(hero, target) > 4) { battle.message = "Dieses Ziel liegt außerhalb der Reichweite von Durchdringendem Schuss (4 Felder)."; renderBattle(); return; }
       damage(target, 7);
-      log(`Mira fires Piercing Shot at ${target.name} for 7 damage.`);
-      battle.message = `Piercing Shot hits ${target.name} for 7 damage.`;
+      log(`Mira setzt Durchdringenden Schuss gegen ${target.name} ein und verursacht 7 Schaden.`);
+      battle.message = `Durchdringender Schuss trifft ${target.name} für 7 Schaden.`;
     } else {
-      if (distance(hero, target) > 3) { battle.message = "That target is beyond Ember Burst's 3-tile range."; renderBattle(); return; }
+      if (distance(hero, target) > 3) { battle.message = "Dieses Ziel liegt außerhalb der Reichweite von Glutstoß (3 Felder)."; renderBattle(); return; }
       const hit = living("enemy").filter((enemy) => distance(target, enemy) <= 1);
       hit.forEach((enemy) => damage(enemy, 5));
-      log(`Soren's Ember Burst catches ${hit.length} ${hit.length === 1 ? "enemy" : "enemies"}.`);
-      battle.message = `Ember Burst hits ${hit.length} ${hit.length === 1 ? "enemy" : "enemies"} for 5 damage.`;
+      log(`Sorens Glutstoß trifft ${hit.length} ${hit.length === 1 ? "Gegner" : "Gegner"}.`);
+      battle.message = `Glutstoß trifft ${hit.length} ${hit.length === 1 ? "Gegner" : "Gegner"} für 5 Schaden.`;
     }
     hero.acted = true;
     hero.abilityUsed = true;
@@ -269,7 +286,7 @@
       battle.selectedId = occupant.id;
       battle.attackMode = false;
       battle.abilityMode = false;
-      battle.message = occupant.hp <= 0 ? `${occupant.name} has fallen.` : occupant.moved && occupant.acted ? `${occupant.name} has already acted this turn.` : `${occupant.name}: move up to ${occupant.move} tiles, then attack.`;
+      battle.message = occupant.hp <= 0 ? `${occupant.name} ist gefallen.` : occupant.moved && occupant.acted ? `${occupant.name} hat in dieser Runde bereits gehandelt.` : `${occupant.name}: bewege dich höchstens ${occupant.move} Felder und greife dann an.`;
       renderBattle();
       return;
     }
@@ -277,10 +294,10 @@
       if (!hero || hero.hp <= 0 || hero.acted) return;
       if (battle.abilityMode) return activateAbilityTarget(hero, occupant);
       if (battle.attackMode || (!battle.abilityMode && distance(hero, occupant) <= hero.range)) {
-        if (distance(hero, occupant) > hero.range) { battle.message = `${occupant.name} is outside ${hero.name}'s attack range.`; renderBattle(); return; }
+        if (distance(hero, occupant) > hero.range) { battle.message = `${occupant.name} befindet sich außerhalb von ${hero.name}s Angriffsreichweite.`; renderBattle(); return; }
         doAttack(hero, occupant);
       } else {
-        battle.message = `${occupant.name} is outside attack range. Move closer first.`;
+        battle.message = `${occupant.name} befindet sich außerhalb der Angriffsreichweite. Bewege dich zuerst näher heran.`;
         renderBattle();
       }
       return;
@@ -290,8 +307,8 @@
     hero.x = x;
     hero.y = y;
     hero.moved = true;
-    battle.message = `${hero.name} moved. Attack an enemy in range or use their ability.`;
-    log(`${hero.name} moves into position.`);
+    battle.message = `${hero.name} hat sich bewegt. Greife einen Gegner in Reichweite an oder nutze die Fähigkeit.`;
+    log(`${hero.name} nimmt Position.`);
     renderBattle();
   }
 
@@ -299,7 +316,7 @@
     if (battle.turn !== "ally" || battle.result) return;
     battle.turn = "enemy";
     battle.selectedId = null;
-    battle.message = "The enemy is taking its turn.";
+    battle.message = "Die Gegner sind am Zug.";
     renderBattle();
     window.setTimeout(enemyTurn, 450);
   }
@@ -311,7 +328,11 @@
       if (battle.result) break;
       const heroes = living("ally");
       if (!heroes.length) break;
-      let target = heroes.slice().sort((a, b) => distance(enemy, a) - distance(enemy, b))[0];
+      let target = heroes.slice().sort((a, b) => {
+        if (enemy.type === "archer") return a.hp - b.hp || distance(enemy, a) - distance(enemy, b);
+        if (enemy.type === "brute") return b.hp - a.hp || distance(enemy, a) - distance(enemy, b);
+        return distance(enemy, a) - distance(enemy, b);
+      })[0];
       if (distance(enemy, target) > enemy.range) {
         const reachableTiles = reachable(enemy, enemy.move);
         const options = [...reachableTiles].map((index) => tilePos(index));
@@ -323,13 +344,17 @@
         if (options.length) {
           enemy.x = options[0].x;
           enemy.y = options[0].y;
-          log(`${enemy.name} advances.`);
+          log(`${enemy.name} rückt vor.`);
         }
       }
-      target = living("ally").slice().sort((a, b) => distance(enemy, a) - distance(enemy, b))[0];
+      target = living("ally").slice().sort((a, b) => {
+        if (enemy.type === "archer") return a.hp - b.hp || distance(enemy, a) - distance(enemy, b);
+        if (enemy.type === "brute") return b.hp - a.hp || distance(enemy, a) - distance(enemy, b);
+        return distance(enemy, a) - distance(enemy, b);
+      })[0];
       if (target && distance(enemy, target) <= enemy.range) {
         damage(target, enemy.attack);
-        log(`${enemy.name} strikes ${target.name} for ${enemy.attack} damage.`);
+        log(`${enemy.name} trifft ${target.name} für ${enemy.attack} Schaden.`);
       }
       checkResult();
     }
@@ -341,7 +366,7 @@
         unit.acted = false;
         unit.abilityUsed = false;
       }
-      battle.message = "Your party is ready. Choose a hero.";
+      battle.message = "Deine Gruppe ist bereit. Wähle einen Helden.";
     }
     renderBattle();
   }
@@ -366,46 +391,64 @@
         let unitMarkup = "";
         if (occupant) {
           const enemyClass = occupant.team === "enemy" ? "enemy" : "";
-          unitMarkup = `<span class="unit-token ${enemyClass} ${occupant.hp <= 0 ? "down" : ""}" aria-label="${occupant.name}">${occupant.icon}</span>
+          const factionClass = occupant.team === "enemy" ? `army-${battle.missionIndex}` : "";
+          const unitType = occupant.team === "enemy" ? `type-${occupant.type}` : "";
+          const miniatureCount = occupant.team === "enemy" && occupant.type === "brute" ? 2 : 3;
+          unitMarkup = `<span class="unit-base ${enemyClass} ${factionClass} ${unitType} ${occupant.hp <= 0 ? "down" : ""}" title="${occupant.name}" aria-label="${occupant.name}">
+              <span class="base-rim"></span>
+              <span class="miniature-line">${Array.from({ length: miniatureCount }, () => `<span class="miniature">${occupant.icon}</span>`).join("")}</span>
+            </span>
             <span class="health-track ${enemyClass}"><span class="health-fill" style="width:${Math.max(0, occupant.hp / occupant.maxHp * 100)}%"></span></span>`;
         }
-        tiles.push(`<button class="${classes}" data-x="${x}" data-y="${y}" aria-label="${occupant ? occupant.name + ", " + occupant.hp + " health" : `Tile ${x + 1}, ${y + 1}${terrain ? ", " + terrain : ""}`}">${terrainIcon ? `<span class="terrain-icon" aria-hidden="true">${terrainIcon}</span>` : ""}${unitMarkup}</button>`);
+        const terrainLabel = { forest: "Wald", ruins: "Ruinen", water: "Wasser", blocked: "Blockiert" }[terrain];
+        const coordinate = `${String.fromCharCode(65 + x)}${y + 1}`;
+        tiles.push(`<button class="${classes}" data-x="${x}" data-y="${y}" aria-label="${occupant ? occupant.name + ", " + occupant.hp + " Lebenspunkte" : `Feld ${coordinate}${terrainLabel ? ", " + terrainLabel : ""}`}"><span class="tile-coordinate">${coordinate}</span>${terrainIcon ? `<span class="terrain-icon" aria-hidden="true">${terrainIcon}</span>` : ""}${unitMarkup}</button>`);
       }
     }
-    const phase = battle.turn === "ally" ? "Your turn" : "Enemy turn";
+    const phase = battle.turn === "ally" ? "Du bist am Zug" : "Gegner sind am Zug";
     const playerRoster = HEROES.map((template) => {
       const unit = battle.party.find((item) => item.id === template.id);
       const unavailable = unit.hp <= 0 || battle.turn !== "ally";
       return `<button class="roster-unit ${unit.id === battle.selectedId ? "active" : ""}" data-hero="${unit.id}" ${unavailable ? "disabled" : ""}>
-        <span class="roster-icon">${unit.icon}</span><span class="roster-detail"><span class="roster-name">${unit.name} · ${unit.role}</span><span class="roster-meta">${unit.hp}/${unit.maxHp} HP · ${unit.moved ? "moved" : "ready"} · ${unit.acted ? "acted" : "can act"}</span></span>
+        <span class="roster-icon">${unit.icon}</span><span class="roster-detail"><span class="roster-name">${unit.name} · ${unit.role}</span><span class="roster-meta">${unit.hp}/${unit.maxHp} LP · ${unit.moved ? "bewegt" : "bereit"} · ${unit.acted ? "gehandelt" : "kann handeln"}</span></span>
         <span class="status-dot ${unit.moved && unit.acted ? "spent" : ""}" aria-hidden="true"></span></button>`;
     }).join("");
     const buttonCanAct = hero && hero.team === "ally" && hero.hp > 0 && !hero.acted && battle.turn === "ally";
     app.innerHTML = `
-      <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><div class="brand-name">Ashenfall Tactics</div><div class="brand-sub">A fantasy campaign</div></div></div>
-        <button class="button button-quiet" data-campaign>← Campaign</button></header>
-      <div class="battle-header"><div><div class="eyebrow">Mission 0${battle.missionIndex + 1} · ${mission.region}</div><h1>${mission.title}</h1><p class="muted">${mission.briefing}</p></div></div>
+      <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><div class="brand-name">Aschenfall-Taktik</div><div class="brand-sub">Eine Fantasie-Kampagne</div></div></div>
+        <button class="button button-quiet" data-campaign>← Kampagne</button></header>
+      <div class="battle-header"><div><div class="eyebrow">Mission 0${battle.missionIndex + 1} · ${mission.region}</div><h1>${mission.title}</h1><p class="muted">${mission.briefing}</p></div><div class="enemy-army"><span>Gegnerarmee</span><strong>${mission.army}</strong></div></div>
       <div class="battle-layout">
-        <section><div class="board-wrap"><div class="board" role="grid" aria-label="Battlefield">${tiles.join("")}</div><p class="board-hint">${battle.abilityMode ? "Choose a highlighted enemy to use your ability." : battle.attackMode ? "Choose a highlighted enemy to attack." : "Green tiles: movement · Red tiles: targets · Water and stone cannot be crossed."}</p></div></section>
+        <section><div class="board-wrap"><div class="board" role="grid" aria-label="Schlachtfeld">${tiles.join("")}</div>
+          <div class="board-hint">
+            <span>${battle.abilityMode ? "Wähle einen markierten Gegner für deine Fähigkeit." : battle.attackMode ? "Wähle einen markierten Gegner zum Angriff." : "Feldübersicht"}</span>
+            <div class="board-legend" aria-label="Legende">
+              <span class="legend-item"><span class="legend-swatch move"></span>Bewegung</span>
+              <span class="legend-item"><span class="legend-swatch target"></span>Ziel</span>
+              <span class="legend-item"><span class="legend-swatch water"></span>Wasser</span>
+              <span class="legend-item"><span class="legend-swatch blocked"></span>Blockiert</span>
+            </div>
+          </div>
+        </div></section>
         <aside class="side-panel">
           <section class="info-card">
-            <div class="turn-banner ${battle.turn === "enemy" ? "enemy-turn" : ""}"><span>${phase}</span><span class="turn-number">Round ${battle.turnNumber}</span></div>
-            <ul class="objectives"><li>Defeat all ${living("enemy").length} remaining ${living("enemy").length === 1 ? "enemy" : "enemies"}.</li><li>Keep at least one hero standing.</li></ul>
+            <div class="turn-banner ${battle.turn === "enemy" ? "enemy-turn" : ""}"><span>${phase}</span><span class="turn-number">Runde ${battle.turnNumber}</span></div>
+            <ul class="objectives"><li>Besiege alle ${living("enemy").length} verbleibenden Gegner.</li><li>Halte mindestens einen Helden am Leben.</li></ul>
             <p class="battle-message" aria-live="polite">${battle.message}</p>
           </section>
           <section class="info-card">
-            <h3>Your party</h3><div class="roster">${playerRoster}</div>
-            ${hero ? `<div class="selected-detail"><h3>${hero.name} · ${hero.role}</h3><p>${hero.ability}: ${hero.abilityText}<br>Attack ${hero.attack} · Range ${hero.range} · Move ${hero.move}</p></div>` : `<div class="selected-detail"><p>Select a hero to inspect their stats and abilities.</p></div>`}
+            <h3>Deine Gruppe</h3><div class="roster">${playerRoster}</div>
+            ${hero ? `<div class="selected-detail"><h3>${hero.name} · ${hero.role}</h3><p>${hero.ability}: ${hero.abilityText}<br>Angriff ${hero.attack} · Reichweite ${hero.range} · Bewegung ${hero.move}</p></div>` : `<div class="selected-detail"><p>Wähle einen Helden aus, um seine Werte und Fähigkeiten anzusehen.</p></div>`}
             <div class="action-row">
-              <button class="button ${battle.attackMode ? "button-primary" : ""}" data-attack ${buttonCanAct && !hero.acted ? "" : "disabled"}>⚔ Attack</button>
-              <button class="button ${battle.abilityMode ? "button-primary" : ""}" data-ability ${buttonCanAct && !hero.abilityUsed ? "" : "disabled"}>✦ Ability</button>
+              <button class="button ${battle.attackMode ? "button-primary" : ""}" data-attack ${buttonCanAct && !hero.acted ? "" : "disabled"}>⚔ Angriff</button>
+              <button class="button ${battle.abilityMode ? "button-primary" : ""}" data-ability ${buttonCanAct && !hero.abilityUsed ? "" : "disabled"}>✦ Fähigkeit</button>
             </div>
-            <button class="button button-primary full-width" data-end-turn ${battle.turn === "ally" && !battle.result ? "" : "disabled"}>End turn →</button>
+            <button class="button button-primary full-width" data-end-turn ${battle.turn === "ally" && !battle.result ? "" : "disabled"}>Runde beenden →</button>
           </section>
-          <section class="info-card"><h3>Battle log</h3><ul class="log-list">${battle.log.slice().reverse().map((entry) => `<li>${entry}</li>`).join("")}</ul></section>
+          <section class="info-card"><h3>Kampfprotokoll</h3><ul class="log-list">${battle.log.slice().reverse().map((entry) => `<li>${entry}</li>`).join("")}</ul></section>
         </aside>
       </div>
-      <footer class="screen-footer"><span>Move a hero, then attack or use their ability. Each action is once per turn.</span><span>Progress saves automatically</span></footer>
+      <footer class="screen-footer"><span>Bewege einen Helden und greife dann an oder nutze seine Fähigkeit. Jede Aktion ist einmal pro Runde möglich.</span><span>Fortschritt wird automatisch gespeichert</span></footer>
       ${battle.result ? resultOverlay() : ""}`;
 
     app.querySelectorAll(".tile").forEach((tile) => tile.addEventListener("click", () => onTileClick(Number(tile.dataset.x), Number(tile.dataset.y))));
@@ -416,7 +459,7 @@
     app.querySelector("[data-attack]")?.addEventListener("click", () => {
       battle.attackMode = true;
       battle.abilityMode = false;
-      battle.message = `Choose an enemy within ${hero.range} ${hero.range === 1 ? "tile" : "tiles"}.`;
+      battle.message = `Wähle einen Gegner innerhalb von ${hero.range} ${hero.range === 1 ? "Feld" : "Feldern"}.`;
       renderBattle();
     });
     app.querySelector("[data-ability]")?.addEventListener("click", useAbility);
@@ -434,11 +477,11 @@
     const lastMission = battle.missionIndex === MISSIONS.length - 1;
     return `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="result-title"><div class="result-card">
       <div class="result-icon">${victory ? "🏆" : "🕯️"}</div>
-      <div class="eyebrow">${victory ? "Battle won" : "Party defeated"}</div>
-      <h2 id="result-title">${victory ? (lastMission ? "The realm is saved." : "Victory!") : "The darkness prevails."}</h2>
-      <p>${victory ? (lastMission ? "The Ashen Lord has fallen, and the long night is over. Your campaign is complete." : "Your party stands victorious. The next chapter of the campaign is now open.") : "Your heroes have fallen, but the campaign is not over. Regroup and try the mission again."}</p>
-      <button class="button button-primary" data-next>${victory && !lastMission ? "Continue to next mission →" : victory ? "Return to campaign" : "Retry mission"}</button>
-      ${victory && !lastMission ? '<button class="button button-quiet" data-campaign>Return to campaign</button>' : ""}
+      <div class="eyebrow">${victory ? "Schlacht gewonnen" : "Gruppe besiegt"}</div>
+      <h2 id="result-title">${victory ? (lastMission ? "Das Reich ist gerettet." : "Sieg!") : "Die Dunkelheit triumphiert."}</h2>
+      <p>${victory ? (lastMission ? "Der Aschenfürst ist gefallen und die lange Nacht ist vorbei. Eure Kampagne ist abgeschlossen." : "Eure Gruppe steht siegreich da. Das nächste Kapitel der Kampagne ist nun freigeschaltet.") : "Eure Helden sind gefallen, doch die Kampagne ist nicht vorbei. Neu formieren und die Mission erneut versuchen."}</p>
+      <button class="button button-primary" data-next>${victory && !lastMission ? "Zur nächsten Mission →" : victory ? "Zur Kampagne" : "Mission erneut versuchen"}</button>
+      ${victory && !lastMission ? '<button class="button button-quiet" data-campaign>Zur Kampagne</button>' : ""}
     </div></div>`;
   }
 
