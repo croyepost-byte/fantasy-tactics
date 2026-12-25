@@ -15,8 +15,8 @@ Der Kampagnenfortschritt wird im lokalen Speicher des Browsers gespeichert.
 
 ## Anleitung
 
-- Wähle einen deiner Helden und klicke dann auf ein markiertes Feld, um dich zu bewegen.
-- Klicke auf einen Gegner in Reichweite, um anzugreifen, oder wähle **Angriff**/**Fähigkeit** und danach ein Ziel.
+- Wähle einen Helden und klicke dann auf einen freien Punkt im grünen Bewegungsradius, um ihn frei über das Gelände zu bewegen.
+- Klicke auf einen Gegner in Reichweite, um anzugreifen, oder wähle **Angriff**/**Fähigkeit** und danach ein Ziel. Felsen und Wasser versperren den Weg.
 - Jeder Held kann sich einmal pro Runde bewegen und einmal handeln. Klicke auf **Runde beenden**, wenn du bereit für die Gegnerphase bist.
 - Besiege alle Gegner, um eine Mission abzuschließen und die nächste freizuschalten. Wenn deine Gruppe besiegt wird, wiederhole die Mission.
 
