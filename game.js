@@ -61,10 +61,65 @@
     },
   ];
 
+  const TABLETOP = {
+    limit: 1000,
+    factions: [
+      {
+        id: "space-marines",
+        name: "Adeptus Astartes",
+        shortName: "Space Marines",
+        accent: "#365a89",
+        units: [
+          { id: "captain", name: "Hauptmann", role: "HQ", models: 1, points: 90, hp: 5, move: 6, range: 24, attack: 4, strength: 4, save: 3, wounds: 2, ballistic: 2, leadership: 6, icon: "⚔" },
+          { id: "intercessors", name: "Intercessoren", role: "Infanterie", models: 5, points: 100, hp: 5, move: 6, range: 24, attack: 2, strength: 4, save: 3, wounds: 2, ballistic: 3, leadership: 6, icon: "◆" },
+          { id: "terminators", name: "Terminatoren", role: "Elite", models: 5, points: 220, hp: 10, move: 5, range: 24, attack: 3, strength: 4, save: 2, wounds: 2, ballistic: 3, leadership: 6, icon: "⬟" },
+          { id: "devastators", name: "Sturmschützen", role: "Unterstützung", models: 5, points: 180, hp: 5, move: 5, range: 36, attack: 2, strength: 8, save: 3, wounds: 2, ballistic: 3, leadership: 6, icon: "♜" },
+        ],
+      },
+      {
+        id: "orks",
+        name: "Orks",
+        shortName: "Orks",
+        accent: "#7b9341",
+        units: [
+          { id: "warboss", name: "Kriegshäuptling", role: "HQ", models: 1, points: 90, hp: 6, move: 5, range: 12, attack: 5, strength: 5, save: 4, wounds: 5, ballistic: 5, leadership: 6, icon: "⚔" },
+          { id: "boyz", name: "Jungs", role: "Infanterie", models: 10, points: 100, hp: 10, move: 5, range: 18, attack: 2, strength: 4, save: 6, wounds: 1, ballistic: 5, leadership: 7, icon: "◆" },
+          { id: "nobz", name: "Nob-Trupp", role: "Elite", models: 5, points: 180, hp: 10, move: 5, range: 18, attack: 3, strength: 5, save: 4, wounds: 2, ballistic: 5, leadership: 7, icon: "⬟" },
+          { id: "lootas", name: "Lootas", role: "Unterstützung", models: 5, points: 190, hp: 5, move: 5, range: 36, attack: 2, strength: 7, save: 6, wounds: 1, ballistic: 5, leadership: 7, icon: "♜" },
+        ],
+      },
+      {
+        id: "aeldari",
+        name: "Aeldari",
+        shortName: "Aeldari",
+        accent: "#b58a46",
+        units: [
+          { id: "seer", name: "Seher", role: "HQ", models: 1, points: 85, hp: 4, move: 7, range: 24, attack: 3, strength: 4, save: 3, wounds: 4, ballistic: 2, leadership: 6, icon: "⚔" },
+          { id: "guardians", name: "Gardiens", role: "Infanterie", models: 10, points: 110, hp: 10, move: 7, range: 24, attack: 1, strength: 3, save: 4, wounds: 1, ballistic: 3, leadership: 6, icon: "◆" },
+          { id: "banshees", name: "Banshees", role: "Nahkampf", models: 5, points: 160, hp: 5, move: 8, range: 12, attack: 4, strength: 3, save: 4, wounds: 1, ballistic: 3, leadership: 6, icon: "⬟" },
+          { id: "dark-reapers", name: "Dunkle Schnitter", role: "Unterstützung", models: 5, points: 190, hp: 5, move: 6, range: 36, attack: 2, strength: 8, save: 3, wounds: 2, ballistic: 2, leadership: 6, icon: "♜" },
+        ],
+      },
+      {
+        id: "necrons",
+        name: "Necrons",
+        shortName: "Necrons",
+        accent: "#70a772",
+        units: [
+          { id: "overlord", name: "Overlord", role: "HQ", models: 1, points: 90, hp: 6, move: 6, range: 24, attack: 4, strength: 5, save: 2, wounds: 6, ballistic: 2, leadership: 6, icon: "⚔" },
+          { id: "warriors", name: "Krieger", role: "Infanterie", models: 10, points: 120, hp: 10, move: 5, range: 24, attack: 1, strength: 5, save: 4, wounds: 1, ballistic: 3, leadership: 7, icon: "◆" },
+          { id: "immortals", name: "Unsterbliche", role: "Elite", models: 5, points: 170, hp: 5, move: 5, range: 30, attack: 2, strength: 5, save: 3, wounds: 1, ballistic: 3, leadership: 7, icon: "⬟" },
+          { id: "destroyers", name: "Zerstörer", role: "Unterstützung", models: 3, points: 210, hp: 6, move: 10, range: 36, attack: 2, strength: 6, save: 3, wounds: 2, ballistic: 3, leadership: 7, icon: "♜" },
+        ],
+      },
+    ],
+  };
+
   const app = document.querySelector("#app");
   const freshSave = () => ({ unlocked: 0, completed: [] });
   let save = loadSave();
   let battle = null;
+  let tabletop = null;
 
   function loadSave() {
     try {
@@ -103,6 +158,7 @@
           <p class="intro-copy">Sammelt eure Gefährten, führt eure Truppe auf dem Schlachtfeld und drängt die Dunkelheit zurück, die sich über das Reich ausbreitet. Jeder Zug zählt.</p>
           <div class="hero-actions">
             <button class="button button-primary" data-start="${save.unlocked}">${save.completed.length ? "Kampagne fortsetzen" : "Kampagne beginnen"} <span aria-hidden="true">→</span></button>
+            <button class="button" data-tabletop>⚂ Schlacht gegen KI</button>
             ${save.completed.length ? '<button class="button button-quiet" data-reset>Fortschritt löschen</button>' : ""}
           </div>
         </div>
@@ -127,12 +183,497 @@
         ${HEROES.map((hero) => `<div class="party-chip"><span aria-hidden="true">${hero.icon}</span><div><strong>${hero.name}</strong><small>${hero.role}</small></div></div>`).join("")}
       </section>`;
     app.querySelectorAll("[data-start]").forEach((button) => button.addEventListener("click", () => startMission(Number(button.dataset.start))));
+    app.querySelector("[data-tabletop]")?.addEventListener("click", renderTabletopSetup);
     app.querySelector("[data-reset]")?.addEventListener("click", () => {
       if (window.confirm("Soll der gesamte Kampagnenfortschritt gelöscht werden? Dies kann nicht rückgängig gemacht werden.")) {
         save = freshSave();
         persistSave();
         renderCampaign();
       }
+    });
+  }
+
+  function renderTabletopSetup() {
+    tabletop = {
+      limit: 1000,
+      factionId: "space-marines",
+      playerUnits: [],
+      phase: "setup",
+    };
+    paintTabletopSetup();
+  }
+
+  function tabletopFaction() {
+    return TABLETOP.factions.find((faction) => faction.id === tabletop.factionId);
+  }
+
+  function playerArmyPoints() {
+    return tabletop.playerUnits.reduce((total, entry) => total + entry.quantity * entry.unit.points, 0);
+  }
+
+  function paintTabletopSetup() {
+    const faction = tabletopFaction();
+    const points = playerArmyPoints();
+    const unitCards = faction.units.map((unit) => {
+      const entry = tabletop.playerUnits.find((item) => item.unit.id === unit.id);
+      const quantity = entry?.quantity || 0;
+      return `<article class="army-unit-card">
+        <div class="army-unit-heading"><span class="army-unit-icon">${unit.icon}</span><div><strong>${unit.name}</strong><small>${unit.role} · ${unit.models} Modelle</small></div><span class="army-unit-price">${unit.points} P</span></div>
+        <div class="army-statline"><span>BW ${unit.ballistic}</span><span>KW ${unit.attack}</span><span>RW ${unit.save}+</span><span>LP ${unit.wounds}</span><span>MW ${unit.leadership}+</span></div>
+        <div class="army-unit-actions">
+          <button class="button" data-remove-unit="${unit.id}" ${quantity ? "" : "disabled"}>−</button>
+          <strong>${quantity} ×</strong>
+          <button class="button" data-add-unit="${unit.id}" ${points + unit.points <= tabletop.limit ? "" : "disabled"}>+</button>
+        </div>
+      </article>`;
+    }).join("");
+
+    app.innerHTML = `
+      <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><div class="brand-name">Aschenfall-Taktik</div><div class="brand-sub">Armee gegen KI</div></div></div>
+        <button class="button button-quiet" data-campaign-back>← Kampagne</button></header>
+      <div class="army-builder-header">
+        <div><div class="eyebrow">Armeeaufbau</div><h1>Stellt eure Streitmacht auf.</h1><p class="muted">Wähle eine Fraktion und baue eine ${tabletop.limit}-Punkte-Armee für die Schlacht gegen die KI.</p></div>
+        <div class="points-dial ${points > tabletop.limit ? "over-limit" : ""}"><span>Verwendete Punkte</span><strong>${points}</strong><small>/ ${tabletop.limit} P</small></div>
+      </div>
+      <div class="army-builder-layout">
+        <aside class="army-side">
+          <section class="info-card">
+            <h3>Spielgröße</h3>
+            <div class="size-options">
+              <button class="button ${tabletop.limit === 1000 ? "button-primary" : ""}" data-limit="1000">1.000 Punkte</button>
+              <button class="button ${tabletop.limit === 2000 ? "button-primary" : ""}" data-limit="2000">2.000 Punkte</button>
+            </div>
+          </section>
+          <section class="info-card">
+            <h3>Fraktion</h3>
+            <div class="faction-options">
+              ${TABLETOP.factions.map((candidate) => `<button class="faction-option ${candidate.id === tabletop.factionId ? "active" : ""}" data-faction="${candidate.id}"><span style="--faction-accent:${candidate.accent}"></span><strong>${candidate.shortName}</strong></button>`).join("")}
+            </div>
+          </section>
+          <section class="info-card army-summary">
+            <h3>Deine Auswahl</h3>
+            ${tabletop.playerUnits.length ? tabletop.playerUnits.map((entry) => `<div><span>${entry.quantity} × ${entry.unit.name}</span><strong>${entry.quantity * entry.unit.points} P</strong></div>`).join("") : `<p class="muted">Noch keine Einheiten gewählt.</p>`}
+          </section>
+        </aside>
+        <section class="army-unit-grid">${unitCards}</section>
+      </div>
+      <footer class="army-builder-footer">
+        <p class="muted">Unoffizieller Demo-Punktewert: Keine verbindliche aktuelle Warhammer-40k-Liste.</p>
+        <button class="button button-primary" data-start-tabletop ${points > 0 && points <= tabletop.limit ? "" : "disabled"}>Gegner und Schlachtfeld wählen →</button>
+      </footer>`;
+
+    app.querySelector("[data-campaign-back]").addEventListener("click", renderCampaign);
+    app.querySelectorAll("[data-limit]").forEach((button) => button.addEventListener("click", () => {
+      tabletop.limit = Number(button.dataset.limit);
+      paintTabletopSetup();
+    }));
+    app.querySelectorAll("[data-faction]").forEach((button) => button.addEventListener("click", () => {
+      tabletop.factionId = button.dataset.faction;
+      tabletop.playerUnits = [];
+      paintTabletopSetup();
+    }));
+    app.querySelectorAll("[data-add-unit]").forEach((button) => button.addEventListener("click", () => {
+      const unit = faction.units.find((item) => item.id === button.dataset.addUnit);
+      const entry = tabletop.playerUnits.find((item) => item.unit.id === unit.id);
+      if (entry) entry.quantity += 1;
+      else tabletop.playerUnits.push({ unit, quantity: 1 });
+      paintTabletopSetup();
+    }));
+    app.querySelectorAll("[data-remove-unit]").forEach((button) => button.addEventListener("click", () => {
+      const entry = tabletop.playerUnits.find((item) => item.unit.id === button.dataset.removeUnit);
+      if (!entry) return;
+      entry.quantity -= 1;
+      if (entry.quantity <= 0) tabletop.playerUnits = tabletop.playerUnits.filter((item) => item !== entry);
+      paintTabletopSetup();
+    }));
+    app.querySelector("[data-start-tabletop]").addEventListener("click", startTabletopBattle);
+  }
+
+  function randomD6(count = 1) {
+    return Array.from({ length: count }, () => Math.floor(Math.random() * 6) + 1);
+  }
+
+  function chooseAiFaction(playerFactionId) {
+    const candidates = TABLETOP.factions.filter((faction) => faction.id !== playerFactionId);
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+
+  function buildAiArmy(playerFactionId) {
+    const faction = chooseAiFaction(playerFactionId);
+    const units = [];
+    let remaining = tabletop.limit;
+    const shuffled = faction.units.slice().sort(() => Math.random() - 0.5);
+    for (const unit of shuffled) {
+      if (unit.points <= remaining) {
+        units.push({ unit, quantity: 1 });
+        remaining -= unit.points;
+      }
+    }
+    return { faction, units };
+  }
+
+  function startTabletopBattle() {
+    const playerFaction = tabletopFaction();
+    const ai = buildAiArmy(playerFaction.id);
+    let unitIndex = 0;
+    const playerUnits = tabletop.playerUnits.flatMap((entry) => Array.from({ length: entry.quantity }, () => ({
+      ...entry.unit,
+      id: `player-${unitIndex++}`,
+      team: "player",
+      x: 1 + (unitIndex % 3) * 0.9,
+      y: 1.2 + (unitIndex % 4) * 1.1,
+      maxHp: entry.unit.wounds * entry.unit.models,
+      hp: entry.unit.wounds * entry.unit.models,
+      moved: false,
+      shot: false,
+      charged: false,
+    })));
+    let aiIndex = 0;
+    const aiUnits = ai.units.flatMap((entry) => Array.from({ length: entry.quantity }, () => ({
+      ...entry.unit,
+      id: `ai-${aiIndex++}`,
+      team: "ai",
+      x: 6.2 + (aiIndex % 3) * 0.4,
+      y: 1.2 + (aiIndex % 4) * 1.1,
+      maxHp: entry.unit.wounds * entry.unit.models,
+      hp: entry.unit.wounds * entry.unit.models,
+      moved: false,
+      shot: false,
+      charged: false,
+    })));
+    tabletop = {
+      ...tabletop,
+      playerFaction,
+      aiFaction: ai.faction,
+      units: [...playerUnits, ...aiUnits],
+      turn: "player",
+      round: 1,
+      selectedId: null,
+      mode: "move",
+      dice: null,
+      log: ["Die Schlacht beginnt. Du bist am Zug."],
+      message: "Wähle deine Einheit.",
+      result: null,
+    };
+    renderTabletopBattle();
+  }
+
+  function livingTabletop(team) {
+    return tabletop.units.filter((unit) => unit.team === team && unit.hp > 0);
+  }
+
+  function tabletopSelected() {
+    return tabletop.units.find((unit) => unit.id === tabletop.selectedId);
+  }
+
+  function tabletopDistance(a, b) {
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  }
+
+  function tabletopRange(unit) {
+    return unit.range / 10;
+  }
+
+  function tabletopUnitAt(x, y) {
+    return tabletop.units.find((unit) => unit.hp > 0 && tabletopDistance(unit, { x, y }) <= 0.42);
+  }
+
+  function woundTargetValue(strength, toughness = 4) {
+    if (strength >= toughness * 2) return 2;
+    if (strength > toughness) return 3;
+    if (strength === toughness) return 4;
+    if (strength * 2 <= toughness) return 6;
+    return 5;
+  }
+
+  function rollTabletopDice(count = 1) {
+    const rolls = randomD6(count);
+    tabletop.dice = { rolls, total: rolls.reduce((sum, roll) => sum + roll, 0) };
+    return rolls;
+  }
+
+  function tabletopShoot(attacker, target) {
+    if (!attacker || !target || target.team === attacker.team || attacker.shot) return;
+    if (tabletopDistance(attacker, target) > tabletopRange(attacker)) {
+      tabletop.message = `${target.name} ist außerhalb der Reichweite.`;
+      renderTabletopBattle();
+      return;
+    }
+    const attacks = Math.max(1, attacker.models * attacker.attack);
+    const hitRolls = rollTabletopDice(attacks);
+    const hits = hitRolls.filter((roll) => roll >= attacker.ballistic).length;
+    const woundTarget = woundTargetValue(attacker.strength, target.toughness || 4);
+    const woundRolls = rollTabletopDice(hits);
+    const wounds = woundRolls.filter((roll) => roll >= woundTarget).length;
+    const saveTarget = target.save || 6;
+    const saveRolls = rollTabletopDice(wounds);
+    const unsaved = saveRolls.filter((roll) => roll < saveTarget).length;
+    const damage = unsaved;
+    target.hp = Math.max(0, target.hp - damage);
+    attacker.shot = true;
+    tabletop.mode = "move";
+    tabletop.dice = { rolls: [...hitRolls, ...woundRolls, ...saveRolls], hits, wounds, unsaved };
+    const summary = `${attacker.name}: ${hits} Treffer, ${wounds} Verwundungen, ${unsaved} Schaden.`;
+    tabletop.log.push(summary);
+    tabletop.message = summary;
+    if (target.hp <= 0) {
+      tabletop.log.push(`${target.name} wurde vernichtet.`);
+      tabletop.message = `${target.name} wurde vernichtet.`;
+      moraleCheck(target);
+      tabletop.selectedId = null;
+      if (!livingTabletop("ai").length) {
+        tabletop.result = "victory";
+      } else if (!livingTabletop("player").length) {
+        tabletop.result = "defeat";
+      }
+    }
+    renderTabletopBattle();
+  }
+
+  function resolveTabletopCharge(attacker, target) {
+    if (!attacker || !target || target.team === attacker.team) return;
+    if (tabletopDistance(attacker, target) > 1.05) {
+      tabletop.message = "Das Ziel ist außerhalb der Nahkampfbewegung.";
+      renderTabletopBattle();
+      return;
+    }
+    const chargeRoll = rollTabletopDice(2);
+    const chargeSuccess = chargeRoll.reduce((sum, roll) => sum + roll, 0) >= 5;
+    if (!chargeSuccess) {
+      tabletop.log.push(`${attacker.name}: Ladewurf misslungen (${chargeRoll.join("+")}).`);
+      tabletop.message = "Der Ladewurf ist fehlgeschlagen.";
+      attacker.charged = true;
+      renderTabletopBattle();
+      return;
+    }
+    const attacks = Math.max(1, attacker.models * attacker.attack);
+    const hitRolls = rollTabletopDice(attacks);
+    const hits = hitRolls.filter((roll) => roll >= 4).length;
+    const woundTarget = woundTargetValue(attacker.strength, target.toughness || 4);
+    const woundRolls = rollTabletopDice(hits);
+    const wounds = woundRolls.filter((roll) => roll >= woundTarget).length;
+    const saveRolls = rollTabletopDice(wounds);
+    const damage = saveRolls.filter((roll) => roll < (target.save || 6)).length;
+    target.hp = Math.max(0, target.hp - damage);
+    attacker.charged = true;
+    attacker.shot = true;
+    tabletop.dice = { rolls: [...chargeRoll, ...hitRolls, ...woundRolls, ...saveRolls], charge: chargeRoll, hits, wounds, unsaved: damage };
+    tabletop.log.push(`${attacker.name}: Angriff im Nahkampf verursacht ${damage} Schaden.`);
+    tabletop.message = `${attacker.name} greift im Nahkampf an und verursacht ${damage} Schaden.`;
+    if (target.hp <= 0) {
+      tabletop.log.push(`${target.name} wurde vernichtet.`);
+      moraleCheck(target);
+    }
+    renderTabletopBattle();
+  }
+
+  function moraleCheck(unit) {
+    const remainingModels = Math.max(1, unit.models);
+    const roll = randomD6(2);
+    const result = roll.reduce((sum, die) => sum + die, 0);
+    const failed = result > (unit.leadership || 7);
+    tabletop.log.push(`${unit.name}: Moralwurf ${result} gegen MW ${unit.leadership}+ — ${failed ? "fehlgeschlagen" : "bestanden"}.`);
+    if (failed && remainingModels > 1) {
+      unit.hp = Math.max(0, unit.hp - unit.wounds);
+    }
+  }
+
+  function aiTabletopTurn() {
+    if (!tabletop || tabletop.turn !== "ai" || tabletop.result) return;
+    const aiUnits = livingTabletop("ai");
+    const playerUnits = livingTabletop("player");
+    if (!playerUnits.length) {
+      tabletop.result = "defeat";
+      renderTabletopBattle();
+      return;
+    }
+    for (const aiUnit of aiUnits) {
+      const target = playerUnits.slice().sort((a, b) =>
+        tabletopDistance(aiUnit, a) - tabletopDistance(aiUnit, b))[0];
+      if (!target) break;
+      if (tabletopDistance(aiUnit, target) <= tabletopRange(aiUnit)) {
+        tabletopShoot(aiUnit, target);
+      } else if (tabletopDistance(aiUnit, target) <= aiUnit.move / 10 + 1) {
+        const angle = Math.atan2(target.y - aiUnit.y, target.x - aiUnit.x);
+        aiUnit.x += Math.cos(angle) * (aiUnit.move / 10);
+        aiUnit.y += Math.sin(angle) * (aiUnit.move / 10);
+        aiUnit.moved = true;
+        tabletop.log.push(`${aiUnit.name} rückt vor.`);
+        if (tabletopDistance(aiUnit, target) <= tabletopRange(aiUnit)) {
+          tabletopShoot(aiUnit, target);
+        }
+      }
+      if (!livingTabletop("player").length) {
+        tabletop.result = "defeat";
+        break;
+      }
+    }
+    if (!tabletop.result) {
+      tabletop.turn = "player";
+      tabletop.round += 1;
+      for (const unit of livingTabletop("player")) {
+        unit.moved = false;
+        unit.shot = false;
+        unit.charged = false;
+      }
+      tabletop.message = "Deine Runde beginnt.";
+      tabletop.log.push(`Runde ${tabletop.round}: Du bist am Zug.`);
+    }
+    renderTabletopBattle();
+  }
+
+  function onTabletopMapClick(x, y) {
+    if (!tabletop || tabletop.turn !== "player" || tabletop.result) return;
+    const occupant = tabletopUnitAt(x, y);
+    const unit = tabletopSelected();
+    if (occupant?.team === "player") {
+      tabletop.selectedId = occupant.id;
+      tabletop.mode = "move";
+      tabletop.message = `${occupant.name}: Bewegung ${occupant.move} Einheiten, Reichweite ${occupant.range} cm.`;
+      renderTabletopBattle();
+      return;
+    }
+    if (occupant?.team === "ai") {
+      if (!unit) {
+        tabletop.message = "Wähle zuerst eine eigene Einheit.";
+        renderTabletopBattle();
+        return;
+      }
+      if (tabletop.mode === "charge") {
+        resolveTabletopCharge(unit, occupant);
+      } else if (tabletop.mode === "shoot") {
+        tabletopShoot(unit, occupant);
+      } else if (!unit.shot && tabletopDistance(unit, occupant) <= tabletopRange(unit)) {
+        tabletopShoot(unit, occupant);
+      } else if (tabletopDistance(unit, occupant) <= 1.05) {
+        resolveTabletopCharge(unit, occupant);
+      } else {
+        tabletop.message = "Das Ziel ist außerhalb von Bewegung und Reichweite.";
+        renderTabletopBattle();
+      }
+      return;
+    }
+    if (!unit || unit.team !== "player" || unit.moved) return;
+    if (tabletopDistance(unit, { x, y }) > unit.move / 10) {
+      tabletop.message = `Maximale Bewegung: ${unit.move} Einheiten.`;
+      renderTabletopBattle();
+      return;
+    }
+    if (tabletop.units.some((other) => other !== unit && other.hp > 0 && tabletopDistance(other, { x, y }) < 0.55)) {
+      tabletop.message = "Dieser Bereich ist durch eine andere Einheit blockiert.";
+      renderTabletopBattle();
+      return;
+    }
+    unit.x = x;
+    unit.y = y;
+    unit.moved = true;
+    tabletop.message = `${unit.name} hat sich bewegt.`;
+    tabletop.log.push(`${unit.name} bewegt sich.`);
+    renderTabletopBattle();
+  }
+
+  function tabletopUnitMarkup(unit) {
+    const selected = unit.id === tabletop.selectedId;
+    const enemy = unit.team === "ai";
+    const hpWidth = 58 * Math.max(0, unit.hp / unit.maxHp);
+    const label = `${unit.name}, ${unit.hp}/${unit.maxHp} Lebenspunkte`;
+    return `<g class="map-unit tabletop-unit ${enemy ? "enemy" : "ally"} ${selected ? "selected" : ""}" data-tabletop-unit="${unit.id}" data-x="${unit.x}" data-y="${unit.y}" tabindex="0" role="button" aria-label="${label}" transform="translate(${unit.x * 100} ${unit.y * 100})">
+      <title>${label}</title>
+      <circle class="unit-shadow" cy="9" r="38"/>
+      ${selected ? '<circle class="selection-ring" r="46"/>' : ""}
+      <circle class="unit-base-circle" r="34"/>
+      <circle class="unit-rim" r="29"/>
+      <text class="tabletop-unit-symbol" y="12">${unit.icon}</text>
+      <rect class="hp-label-bg" x="-34" y="-52" width="68" height="18" rx="3"/>
+      <text class="hp-label" y="-39">${unit.hp}/${unit.maxHp} LP</text>
+      <rect class="hp-bar-bg" x="-32" y="41" width="64" height="7" rx="3"/>
+      <rect class="hp-bar-fill" x="-32" y="41" width="${hpWidth}" height="7" rx="3"/>
+    </g>`;
+  }
+
+  function renderTabletopBattle() {
+    if (!tabletop) return;
+    const selected = tabletopSelected();
+    const units = tabletop.units.filter((unit) => unit.hp > 0).map(tabletopUnitMarkup).join("");
+    const playerCards = livingTabletop("player").map((unit) => `<button class="roster-unit ${unit.id === tabletop.selectedId ? "active" : ""}" data-tabletop-select="${unit.id}">
+      <span class="roster-icon">${unit.icon}</span><span class="roster-detail"><span class="roster-name">${unit.name} · ${unit.role}</span><span class="roster-meta">${unit.hp}/${unit.maxHp} LP · ${unit.moved ? "bewegt" : "bereit"} · ${unit.shot ? "geschossen" : "kann schießen"}</span></span></button>`).join("");
+    const enemyCards = livingTabletop("ai").map((unit) => `<div class="enemy-unit"><span class="enemy-icon">${unit.icon}</span><span class="enemy-detail"><strong>${unit.name}</strong><small>${unit.hp}/${unit.maxHp} LP · RW ${unit.save}+ · MW ${unit.leadership}+</small></span></div>`).join("");
+    const diceText = tabletop.dice
+      ? (tabletop.dice.rolls ? `Würfel: ${tabletop.dice.rolls.join(", ")}` : "Würfelwurf:")
+      : "Noch kein Würfelwurf.";
+
+    app.innerHTML = `
+      <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><div class="brand-name">Aschenfall-Taktik</div><div class="brand-sub">1.000/2.000 Punkte · KI-Gegner</div></div></div>
+        <button class="button button-quiet" data-tabletop-campaign>← Armeeaufbau</button></header>
+      <div class="battle-header"><div><div class="eyebrow">${tabletop.playerFaction.shortName} gegen ${tabletop.aiFaction.shortName}</div><h1>Die Entscheidungsschlacht</h1><p class="muted">Runde ${tabletop.round} · ${tabletop.turn === "player" ? "Du bist am Zug" : "KI ist am Zug"}</p></div><div class="enemy-army"><span>${tabletop.limit} Punkte</span><strong>${tabletop.aiFaction.shortName}</strong></div></div>
+      <div class="battle-layout">
+        <section><div class="board-wrap"><svg class="battle-map tabletop-map" viewBox="0 0 800 600" role="application" aria-label="Schlachtfeld für Spieler gegen KI">
+          <rect width="800" height="600" fill="url(#tabletop-ground)"/>
+          <defs><linearGradient id="tabletop-ground" x2=".9" y2="1"><stop stop-color="#697453"/><stop offset=".55" stop-color="#526346"/><stop offset="1" stop-color="#3f5240"/></linearGradient></defs>
+          <path class="map-path-shadow" d="M-20 464C145 390 181 478 325 408S542 310 820 346"/>
+          <path class="map-path" d="M-20 464C145 390 181 478 325 408S542 310 820 346"/>
+          ${terrainMarkup()}${units}
+        </svg>
+        <div class="dice-readout" aria-live="polite"><strong>Würfelbank</strong><span>${diceText}</span></div></div></section>
+        <aside class="side-panel">
+          <section class="info-card"><div class="turn-banner ${tabletop.turn === "ai" ? "enemy-turn" : ""}"><span>${tabletop.turn === "player" ? "Du bist am Zug" : "KI ist am Zug"}</span><span class="turn-number">Runde ${tabletop.round}</span></div><p class="battle-message">${tabletop.message}</p></section>
+          <section class="info-card"><h3>Deine Einheiten</h3><div class="roster">${playerCards}</div></section>
+          <section class="info-card enemy-roster-card"><h3>${tabletop.aiFaction.shortName}</h3><div class="enemy-roster">${enemyCards}</div></section>
+          ${selected ? `<section class="info-card"><h3>${selected.name}</h3><p class="selected-detail"><strong>BW ${selected.ballistic} · KW ${selected.attack} · RW ${selected.save}+ · MW ${selected.leadership}+</strong><br>Bewegung ${selected.move} Einheiten · Reichweite ${selected.range} Einheiten · Stärke ${selected.strength}</p></section>` : ""}
+          <section class="info-card action-row">
+            <button class="button ${tabletop.mode === "shoot" ? "button-primary" : ""}" data-tabletop-shoot ${selected && tabletop.turn === "player" && !selected.shot ? "" : "disabled"}>♟ Schießen</button>
+            <button class="button ${tabletop.mode === "charge" ? "button-primary" : ""}" data-tabletop-charge ${selected && tabletop.turn === "player" && !selected.charged ? "" : "disabled"}>⚔ Nahkampf</button>
+            <button class="button" data-tabletop-end ${tabletop.turn === "player" ? "" : "disabled"}>Phase beenden →</button>
+          </section>
+          <section class="info-card"><h3>Schlachtprotokoll</h3><ul class="log-list">${tabletop.log.slice().reverse().map((entry) => `<li>${entry}</li>`).join("")}</ul></section>
+        </aside>
+      </div>
+      ${tabletop.result ? `<div class="overlay"><div class="result-card"><div class="result-icon">${tabletop.result === "victory" ? "🏆" : "💀"}</div><div class="eyebrow">${tabletop.result === "victory" ? "Sieg" : "Niederlage"}</div><h2>${tabletop.result === "victory" ? "Die Schlacht ist gewonnen." : "Die Streitmacht ist besiegt."}</h2><button class="button button-primary" data-tabletop-again>Neue Schlacht</button></div></div>` : ""}`;
+
+    app.querySelector("[data-tabletop-campaign]")?.addEventListener("click", renderTabletopSetup);
+    app.querySelector("[data-tabletop-again]")?.addEventListener("click", renderTabletopSetup);
+    app.querySelectorAll("[data-tabletop-select]").forEach((button) => button.addEventListener("click", () => {
+      tabletop.selectedId = button.dataset.tabletopSelect;
+      tabletop.mode = "move";
+      renderTabletopBattle();
+    }));
+    app.querySelector("[data-tabletop-shoot]")?.addEventListener("click", () => {
+      if (!selected) return;
+      tabletop.mode = "shoot";
+      tabletop.message = "Wähle ein gegnerisches Ziel innerhalb der Reichweite.";
+      renderTabletopBattle();
+    });
+    app.querySelector("[data-tabletop-charge]")?.addEventListener("click", () => {
+      if (!selected) return;
+      tabletop.mode = "charge";
+      tabletop.message = "Wähle ein gegnerisches Ziel für den Nahkampf.";
+      renderTabletopBattle();
+    });
+    app.querySelector("[data-tabletop-end]")?.addEventListener("click", () => {
+      tabletop.turn = "ai";
+      tabletop.selectedId = null;
+      tabletop.message = "Die KI setzt ihre Einheiten.";
+      renderTabletopBattle();
+      window.setTimeout(aiTabletopTurn, 500);
+    });
+    const map = app.querySelector(".tabletop-map");
+    map?.addEventListener("click", (event) => {
+      if (event.target.closest("[data-tabletop-unit]")) return;
+      const bounds = map.getBoundingClientRect();
+      onTabletopMapClick((event.clientX - bounds.left) / bounds.width * 8, (event.clientY - bounds.top) / bounds.height * 6);
+    });
+    app.querySelectorAll("[data-tabletop-unit]").forEach((figure) => {
+      const activate = (event) => {
+        event.stopPropagation();
+        onTabletopMapClick(Number(figure.dataset.x), Number(figure.dataset.y));
+      };
+      figure.addEventListener("click", activate);
+      figure.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          activate(event);
+        }
+      });
     });
   }
 
@@ -395,7 +936,9 @@
   }
 
   function terrainMarkup() {
-    const terrain = missionTerrain();
+    const terrain = battle
+      ? missionTerrain()
+      : { forest: [10, 11, 18, 26, 35, 44], blocked: [20], water: [9, 17, 27], ruins: [29, 30] };
     const elements = [];
     for (let index = 0; index < MAP_WIDTH * MAP_HEIGHT; index += 1) {
       const center = terrainFeatureCenter(index);
